@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Tren Penjualan Mobil & EV Indonesia 2026</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #F0F9FF;
+      color: #1E293B;
+      margin: 0;
+      padding: 24px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      color: #1E3A5F;
+      margin: 0 0 8px 0;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      color: #64748B;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    /* Pesan error otomatis jika CDN gagal dimuat */
+    #errorBanner {
+      display: none;
+      background-color: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      color: #991B1B;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    /* Kartu Ringkasan (KPI) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      border-left: 4px solid #0EA5E9;
+    }
+
+    .kpi-card.green { border-left-color: #10B981; }
+    .kpi-card.amber { border-left-color: #F59E0B; }
+    .kpi-card.purple { border-left-color: #8B5CF6; }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    /* Grid Chart 2x2 Simetris */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #FFFFFF;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    .card h3 {
+      margin: 0 0 4px 0;
+      color: #1E3A5F;
+      font-size: 17px;
+    }
+
+    .card-desc {
+      margin: 0 0 16px 0;
+      color: #64748B;
+      font-size: 13px;
+    }
+
+    .chart-box {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748B;
+      font-size: 12px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 22px; }
+      .chart-box { height: 270px; }
+    }
+  </style>
+
+  <!-- CDN Utama (versi stabil UMD) + CDN Cadangan otomatis jika gagal -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
+          onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js';"></script>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Tren Penjualan Mobil &amp; Mobil Listrik (EV) Indonesia 2026</h1>
+      <p class="subtitle">Analisis Data Wholesales Nasional Periode Januari – November 2026 &bull; Sumber: GAIKINDO</p>
+    </header>
+
+    <div id="errorBanner"></div>
+
+    <!-- 4 Kartu Ringkasan KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Wholesales (Jan–Nov)</div>
+        <div class="kpi-value">845.539</div>
+        <div class="kpi-note">99,5% dari target 2026 (850 ribu)</div>
+      </div>
+
+      <div class="kpi-card green">
+        <div class="kpi-label">Total Retail Sales</div>
+        <div class="kpi-value">844.739</div>
+        <div class="kpi-note">Tumbuh +14,2% dibanding 2025</div>
+      </div>
+
+      <div class="kpi-card amber">
+        <div class="kpi-label">Bulan Tertinggi 2026</div>
+        <div class="kpi-value">84.985</div>
+        <div class="kpi-note">November 2026 (+4,3% MoM)</div>
+      </div>
+
+      <div class="kpi-card purple">
+        <div class="kpi-label">Mobil Listrik Terlaris</div>
+        <div class="kpi-value">33.683</div>
+        <div class="kpi-note">BYD Atto 1 (BYD kuasai 31,95% EV)</div>
+      </div>
+    </div>
+
+    <!-- Grid 2x2 Grafik -->
+    <div class="grid">
+      <div class="card">
+        <h3>1. Tren Penjualan Mobil per Bulan (2026)</h3>
+        <p class="card-desc">Distribusi wholesales pabrik ke diler (Januari – November 2026)</p>
+        <div class="chart-box">
+          <canvas id="monthlyLineChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Top 8 Mobil Listrik (EV) Terlaris di Indonesia</h3>
+        <p class="card-desc">Akumulasi distribusi wholesales Januari – November 2026 (unit)</p>
+        <div class="chart-box">
+          <canvas id="evBarChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Pangsa Pasar Berdasarkan Kategori Mobil</h3>
+        <p class="card-desc">Kontribusi segmen dari total 845.539 unit (Jan – Nov 2026)</p>
+        <div class="chart-box">
+          <canvas id="categoryPieChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>4. Perbandingan Penjualan Mobil Tahunan (2023–2026)</h3>
+        <p class="card-desc">Pemulihan pasar otomotif nasional (2026 baru hingga November)</p>
+        <div class="chart-box">
+          <canvas id="yearlyBarChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Sumber Data: GAIKINDO (Januari – November 2026) &bull; Visualisasi Web dengan Chart.js
+    </footer>
+  </div>
+
+  <script>
+    window.addEventListener('load', function () {
+      const errorBanner = document.getElementById('errorBanner');
+
+      if (typeof Chart === 'undefined') {
+        errorBanner.style.display = 'block';
+        errorBanner.textContent = 'Library Chart.js gagal dimuat. Pastikan koneksi internet aktif lalu refresh halaman (Ctrl + Shift + R).';
+        return;
+      }
+
+      try {
+        // 1. LINE CHART - Tren Penjualan Bulanan 2026
+        new Chart(document.getElementById('monthlyLineChart'), {
+          type: 'line',
+          data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov'],
+            datasets: [{
+              label: 'Wholesales (Unit)',
+              data: [66498, 81247, 61271, 80789, 69219, 77569, 81115, 81756, 79540, 81504, 84985],
+              borderColor: '#0EA5E9',
+              backgroundColor: 'rgba(14, 165, 233, 0.14)',
+              borderWidth: 2.5,
+              pointRadius: 4,
+              pointBackgroundColor: '#0284C7',
+              tension: 0.3,
+              fill: true
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
+            },
+            scales: {
+              y: {
+                min: 50000,
+                max: 90000,
+                title: { display: true, text: 'Jumlah Unit' },
+                grid: { color: '#F1F5F9' }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+
+        // 2. BAR CHART - Top 8 Mobil Listrik Terlaris 2026
+        new Chart(document.getElementById('evBarChart'), {
+          type: 'bar',
+          data: {
+            labels: [
+              'BYD Atto 1',
+              'Jaecoo J5 EV',
+              'Geely EX2',
+              'BYD M6',
+              'Chery Q',
+              'Wuling Air EV',
+              'Wuling Darion EV',
+              'BYD Sealion 7'
+            ],
+            datasets: [{
+              label: 'Unit Terjual (Jan–Nov 2026)',
+              data: [33683, 32982, 14155, 8196, 5005, 4564, 4302, 4266],
+              backgroundColor: [
+                '#1D4ED8', '#2563EB', '#3B82F6', '#60A5FA',
+                '#10B981', '#34D399', '#6EE7B7', '#93C5FD'
+              ],
+              borderRadius: 5
+            }]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                title: { display: true, text: 'Jumlah Unit' },
+                grid: { color: '#F1F5F9' }
+              },
+              y: { grid: { display: false } }
+            }
+          }
+        });
+
+        // 3. DOUGHNUT CHART - Pangsa Pasar Kategori Mobil
+        new Chart(document.getElementById('categoryPieChart'), {
+          type: 'doughnut',
+          data: {
+            labels: [
+              '4x2 / MPV & SUV (57,6%)',
+              'Pikap < 5 Ton (14,4%)',
+              'LCGC (12,6%)',
+              'Truk > 5 Ton (10,3%)',
+              'Lainnya: 4x4, Bus, Sedan (5,1%)'
+            ],
+            datasets: [{
+              data: [486643, 121823, 106815, 86938, 43320],
+              backgroundColor: ['#0EA5E9', '#F59E0B', '#10B981', '#8B5CF6', '#94A3B8'],
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '52%',
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, padding: 12 } }
+            }
+          }
+        });
+
+        // 4. BAR CHART - Perbandingan Wholesales Tahunan (2023–2026)
+        new Chart(document.getElementById('yearlyBarChart'), {
+          type: 'bar',
+          data: {
+            labels: ['2023', '2024', '2025', ['2026', '(Jan–Nov)']],
+            datasets: [{
+              label: 'Total Wholesales Nasional (Unit)',
+              data: [1005802, 865723, 803687, 845539],
+              backgroundColor: ['#94A3B8', '#64748B', '#F59E0B', '#10B981'],
+              borderRadius: 6,
+              maxBarThickness: 70
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, padding: 14 } }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 1100000,
+                title: { display: true, text: 'Total Unit' },
+                grid: { color: '#F1F5F9' }
+              },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      } catch (err) {
+        errorBanner.style.display = 'block';
+        errorBanner.textContent = 'Terjadi error saat menggambar chart: ' + err.message;
+      }
+    });
+  </script>
+
+</body>
+</html>
